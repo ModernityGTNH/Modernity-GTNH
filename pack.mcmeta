@@ -57,8 +57,10 @@
       "nasa_workbench": true
     }
   },
+
   "textures_patcher": {
     "enableTexturesPatcherBlocks": true,
+    "enableSpecialBlockInventoryTextures": true,
 
     "enableSeparateForestryCircuitBoardTextures": true,
     "enableSeparateForestryElectronTubeTextures": true,
