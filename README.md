@@ -112,7 +112,7 @@ Thanks to the following developers for their contributions to Modernity-GTNH:
 
 | Mod                                                                    |                                                                     License                                                               |
 |:----------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------|
-| [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) |
+| [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2) | [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) |
 | [Blood Magic 3](https://github.com/WayofTime/BloodMagic/tree/1.20.1) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Botania](https://github.com/VazkiiMods/Botania) (Vazkii) | [Custom License](https://github.com/VazkiiMods/Botania/blob/1.20.x/LICENSE.txt) |
 | [Iron Chests](https://github.com/progwml6/ironchest) | [GPL 3.0](https://opensource.org/license/gpl-3.0) |
