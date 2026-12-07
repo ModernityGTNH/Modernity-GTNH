@@ -1,8 +1,4 @@
 {
-  "animation": {
-    "frametime": 16,
-    "interpolate": true
-  },
   "myctmlib": {
     "connection": "gregtech:iconsets/EM_POWER_INFINITE_ctm"
   }
