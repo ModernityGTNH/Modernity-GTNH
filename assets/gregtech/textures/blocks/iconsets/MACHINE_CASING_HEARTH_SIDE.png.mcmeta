@@ -1,5 +1,6 @@
 {
   "myctmlib": {
-    "connection": "gregtech:iconsets/MACHINE_CASING_HEARTH_SIDE_ctm"
+    "connection": "gregtech:iconsets/MACHINE_CASING_HEARTH_SIDE_ctm",
+    "method": "compact"
   }
 }
