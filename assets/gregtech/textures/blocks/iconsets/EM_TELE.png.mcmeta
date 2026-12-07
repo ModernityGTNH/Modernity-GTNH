@@ -1,0 +1,9 @@
+{
+  "animation": {
+    "frametime": 4,
+    "interpolate": true
+  },
+  "myctmlib": {
+    "connection": "gregtech:iconsets/EM_TELE_ctm"
+  }
+}
