@@ -1,5 +1,15 @@
 {
   "myctmlib": {
-    "connection": "gregtech:iconsets/EM_POWER_INFINITE_ctm"
+    "connection": "gregtech:iconsets/EM_POWER_INFINITE_ctm",
+    "equivalents": [
+      "gregtech:iconsets/EM_POWER",
+      "gregtech:iconsets/MACHINE_DIM_INJECTOR",
+      "gregtech:iconsets/EM_PC",
+      "gregtech:iconsets/EM_PC_NONSIDE",
+      "gregtech:iconsets/EM_PC_VENT",
+      "gregtech:iconsets/EM_PC_VENT_NONSIDE",
+      "gregtech:iconsets/EM_PC_ADV",
+      "gregtech:iconsets/EM_PC_ADV_NONSIDE"
+    ]
   }
 }
