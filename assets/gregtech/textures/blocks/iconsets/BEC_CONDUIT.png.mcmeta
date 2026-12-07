@@ -1,0 +1,9 @@
+{
+  "animation": {
+    "frametime": 20,
+    "interpolate": true
+  },
+  "myctmlib": {
+    "connection": "gregtech:iconsets/BEC_CONDUIT_ctm"
+  }
+}
