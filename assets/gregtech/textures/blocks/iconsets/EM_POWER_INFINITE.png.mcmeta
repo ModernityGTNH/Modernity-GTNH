@@ -11,5 +11,9 @@
       "gregtech:iconsets/EM_PC_ADV",
       "gregtech:iconsets/EM_PC_ADV_NONSIDE"
     ]
+  },
+  "animation": {
+    "frametime": 3,
+    "interpolate": true
   }
 }
