@@ -1,12 +1,5 @@
 {
   "animation": {
-    "frametime": 3,
-    "frames": [
-      {
-        "index": 0,
-        "time": 6
-      },
-      1
-    ]
+    "frametime": 3
   }
 }
