@@ -1,7 +1,63 @@
 {
   "animation": {
     "interpolate": true,
-    "frametime": 1
+    "frametime": 1,
+    "frames": [
+      {
+        "index": 0,
+        "time": 2
+      },
+      1,
+      2,
+      {
+        "index": 3,
+        "time": 2
+      },
+      4,
+      5,
+      {
+        "index": 6,
+        "time": 2
+      },
+      7,
+      8,
+      {
+        "index": 9,
+        "time": 2
+      },
+      10,
+      11,
+      {
+        "index": 12,
+        "time": 2
+      },
+      13,
+      14,
+      {
+        "index": 15,
+        "time": 2
+      },
+      16,
+      17,
+      {
+        "index": 18,
+        "time": 2
+      },
+      19,
+      20,
+      {
+        "index": 21,
+        "time": 2
+      },
+      22,
+      23,
+      {
+        "index": 24,
+        "time": 2
+      },
+      25,
+      26
+    ]
   },
   "myctmlib": {
     "connection": "gregtech:iconsets/STABILITY_CASING_4_ctm",
