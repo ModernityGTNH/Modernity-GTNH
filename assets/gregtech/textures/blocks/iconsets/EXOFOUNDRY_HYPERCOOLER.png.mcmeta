@@ -1,5 +1,6 @@
 {
   "myctmlib": {
-    "connection": "gregtech:iconsets/EXOFOUNDRY_HYPERCOOLER_ctm"
+    "connection": "gregtech:iconsets/EXOFOUNDRY_HYPERCOOLER_ctm",
+    "alt": "gregtech:iconsets/EXOFOUNDRY_HYPERCOOLER_ctm_alt"
   }
 }
