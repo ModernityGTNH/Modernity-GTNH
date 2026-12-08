@@ -1,5 +1,11 @@
 {
   "myctmlib": {
-    "connection": "gregtech:iconsets/MACHINE_CASING_CABLE_ctm"
+    "method": "full",
+    "connection": "gregtech:iconsets/MACHINE_CASING_CABLE_ctm",
+    "faceConnections": {
+      "north": "gregtech:iconsets/MACHINE_CASING_CABLE_ctm_mirrored",
+      "east": "gregtech:iconsets/MACHINE_CASING_CABLE_ctm_mirrored"
+    },
+    "isolatedBase": true
   }
 }
