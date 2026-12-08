@@ -127,6 +127,7 @@ Thanks to the following developers for their contributions to Modernity-GTNH:
 |:----------------------------------------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------|
 | [GregTech: Refreshed](https://github.com/ULSTICK/GregTechRefreshed) | Most of the original Gregtech textures | [MIT](https://opensource.org/licenses/MIT) |
 | [Gregtech-Modern](https://github.com/GregTechCEu/GregTech-Modern) | Some Gregtech textures | [LGPL 3.0](https://opensource.org/license/lgpl-3-0) |
+| [GregTech-Modern Food Option](https://github.com/Fouriceeee/GregTechModernFoodOption) | Selected textures | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | [Stargate Journey](https://github.com/Povstalec/StargateJourney) | Star Gate textures | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | [Ender IO: Into the Void](https://www.curseforge.com/minecraft/texture-packs/ender-io-refrubished) (imBL4CK_) | EnderIO textures | [GPL 3.0](https://opensource.org/license/gpl-3.0) |
 | [Ashen](https://www.curseforge.com/minecraft/texture-packs/ashen-16x) (Aim__Boot) | bone block, mossy brick, cobblestone, mossy cobblestone, diamond block, gold block, gravel, raw iron block, lapis block | All Rights Reserved and Permission granted |
