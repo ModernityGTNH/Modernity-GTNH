@@ -1,0 +1,9 @@
+{
+  "animation": {
+    "frametime": 2,
+    "interpolate": true
+  },
+  "myctmlib": {
+    "connection": "gregtech:iconsets/EXOFOUNDRY_EFFICIENT_OVERCLOCKING_ctm"
+  }
+}
