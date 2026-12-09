@@ -1,0 +1,146 @@
+{
+  "animation": {
+    "frametime": 1,
+    "interpolate": true,
+    "frames": [
+      {
+        "index": 0,
+        "time": 2
+      },
+      1,
+      {
+        "index": 2,
+        "time": 2
+      },
+      3,
+      {
+        "index": 4,
+        "time": 2
+      },
+      {
+        "index": 5,
+        "time": 2
+      },
+      6,
+      {
+        "index": 7,
+        "time": 2
+      },
+      8,
+      {
+        "index": 9,
+        "time": 2
+      },
+      {
+        "index": 10,
+        "time": 2
+      },
+      11,
+      {
+        "index": 12,
+        "time": 2
+      },
+      13,
+      {
+        "index": 14,
+        "time": 2
+      },
+      {
+        "index": 15,
+        "time": 2
+      },
+      16,
+      {
+        "index": 17,
+        "time": 2
+      },
+      18,
+      {
+        "index": 19,
+        "time": 2
+      },
+      {
+        "index": 20,
+        "time": 2
+      },
+      21,
+      {
+        "index": 22,
+        "time": 2
+      },
+      23,
+      {
+        "index": 24,
+        "time": 2
+      },
+      {
+        "index": 25,
+        "time": 2
+      },
+      26,
+      {
+        "index": 27,
+        "time": 2
+      },
+      28,
+      {
+        "index": 29,
+        "time": 2
+      },
+      {
+        "index": 30,
+        "time": 2
+      },
+      31,
+      {
+        "index": 32,
+        "time": 2
+      },
+      33,
+      {
+        "index": 34,
+        "time": 2
+      },
+      {
+        "index": 35,
+        "time": 2
+      },
+      36,
+      {
+        "index": 37,
+        "time": 2
+      },
+      38,
+      {
+        "index": 39,
+        "time": 2
+      },
+      {
+        "index": 40,
+        "time": 2
+      },
+      41,
+      {
+        "index": 42,
+        "time": 2
+      },
+      43,
+      {
+        "index": 44,
+        "time": 2
+      },
+      {
+        "index": 45,
+        "time": 2
+      },
+      46,
+      {
+        "index": 47,
+        "time": 2
+      }
+    ]
+  },
+  "myctmlib": {
+    "connection": "gregtech:iconsets/NANOCHIP_FIREWALL_PROJECTION_CASING_ctm"
+  }
+}
