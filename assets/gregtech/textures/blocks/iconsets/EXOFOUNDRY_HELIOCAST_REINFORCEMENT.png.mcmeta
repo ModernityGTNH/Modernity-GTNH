@@ -1,0 +1,8 @@
+{
+  "animation": {
+    "frametime": 3
+  },
+  "myctmlib": {
+    "connection": "gregtech:iconsets/EXOFOUNDRY_HELIOCAST_REINFORCEMENT_ctm"
+  }
+}
