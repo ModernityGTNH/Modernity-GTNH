@@ -1,0 +1,7 @@
+{
+  "myctmlib": {
+    "method": "full",
+    "connection": "gregtech:iconsets/NANOCHIP_MESH_INTERFACE_CASING_ctm",
+    "isolatedBase": true
+  }
+}
