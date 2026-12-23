@@ -5,6 +5,7 @@
   },
   "myctmlib": {
     "enableBeeJsonModels": true,
+    "enableBeeGuiJsonModels": true,
     "enableAe2JsonModels": {
       "drive": true,
       "chest": true,
@@ -41,6 +42,7 @@
       "corporea_crystal_cube": true,
       "hovering_hourglass": true,
       "livingwood_avatar": true,
+      "mana_blaster": true,
       "mana_spreader": true,
       "redstone_spreader": true,
       "elven_spreader": true,
