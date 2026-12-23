@@ -5,6 +5,7 @@
   },
   "myctmlib": {
     "enableBeeJsonModels": true,
+    "enableBeeGuiJsonModels": true,
     "enableAe2JsonModels": {
       "drive": true,
       "chest": true,
