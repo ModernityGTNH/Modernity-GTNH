@@ -5,7 +5,6 @@
   },
   "myctmlib": {
     "enableBeeJsonModels": true,
-
     "enableAe2JsonModels": {
       "drive": true,
       "chest": true,
@@ -25,19 +24,25 @@
       "advanced_network_tool": true,
       "color_applicator": true
     },
-    
     "enableMinecraftJsonModels": {
       "redstone_torch": true,
       "repeater": true,
       "comparator": true
     },
-
     "enableProjectRedJsonModels": true,
-    
+    "enableBotaniaJsonModels": {
+      "runic_altar": true,
+      "apothecary": true,
+      "mana_distributor": true,
+      "mana_pool": true,
+      "pump": true,
+      "mana_pylon": true,
+      "gaia_pylon": true,
+      "natura_pylon": true
+    },
     "enableAutomagyJsonModels": {
       "redstone_inversion_torch": true
     },
-
     "enableForestryJsonModels": {
       "bottler": true,
       "carpenter": true,
@@ -48,7 +53,6 @@
       "still": true,
       "escritoire": true
     },
-    
     "enableGCJsonModels": {
       "rocket_tier_1": true,
       "rocket_tier_2": true,
@@ -57,16 +61,13 @@
       "nasa_workbench": true
     }
   },
-
   "textures_patcher": {
     "enableTexturesPatcherBlocks": true,
     "enableSpecialBlockInventoryTextures": true,
-
     "enableSeparateForestryCircuitBoardTextures": true,
     "enableSeparateForestryElectronTubeTextures": true,
     "enableSeparateForestryHoneyDropTextures": true,
     "enableSeparateSpawnEggTextures": true,
-    "enableSeparateGTCopperItemTextures": true,
-    "enablePatchJabbaBarrelTextures": true
+    "enableSeparateGTCopperItemTextures": true
   }
 }
