@@ -52,13 +52,6 @@ jobs:
       - name: Get short commit hash
         run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
 
-      - name: Get last two release tags from ABKQPO/MyCTMLib
-        run: |
-          response=$(curl -s "https://api.github.com/repos/ABKQPO/MyCTMLib/releases?per_page=2")
-          tags=($(echo "$response" | jq -r '.[].tag_name'))
-          echo "TAG1=${tags[0]}" >> $GITHUB_ENV
-          echo "TAG2=${tags[1]}" >> $GITHUB_ENV
-
       - name: Build all branches
         run: |
           TAG=${GITHUB_REF##*/}
@@ -112,14 +105,18 @@ jobs:
         shell: bash
 
       - name: Download latest two MyCTMLib jars
-        run: |
-          mkdir jars
-          for TAG in "$TAG1" "$TAG2"; do
-            URL="https://github.com/ABKQPO/MyCTMLib/releases/download/${TAG}/MyCTMLib-${TAG}.jar"
-            echo "Downloading $URL"
-            curl -L "$URL" -o jars/MyCTMLib-${TAG}.jar
-          done
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: GTNotLeisure/MyCTMLib
+        run: |
+          tags=$(gh release list --exclude-drafts --limit 2 --json tagName --jq '.[].tagName')
+          test -n "$tags"
+          mkdir -p jars
+          while IFS= read -r tag; do
+            gh release download "$tag" --dir jars \
+              --pattern "myctmlib-${tag}.jar" --pattern "MyCTMLib-${tag}.jar"
+          done <<< "$tags"
 
       - name: Upload files to release
         uses: softprops/action-gh-release@v2

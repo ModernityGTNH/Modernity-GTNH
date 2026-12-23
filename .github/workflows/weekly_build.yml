@@ -65,15 +65,6 @@ jobs:
           echo "FULL_SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
           echo "SHORT_SHA=$(git rev-parse --short=7 HEAD)" >> $GITHUB_ENV
 
-      - name: Get last two release tags from GTNotLeisure/MyCTMLib
-        id: get_tags
-        run: |
-          response=$(curl -s "https://api.github.com/repos/GTNotLeisure/MyCTMLib/releases?per_page=2")
-          tags=($(echo "$response" | jq -r '.[].tag_name'))
-          echo "TAG1=${tags[0]}" >> $GITHUB_ENV
-          echo "TAG2=${tags[1]}" >> $GITHUB_ENV
-        shell: bash
-
       - name: Build all branches
         run: |
           for BRANCH in "$PRIMARY_BRANCH" $TARGET_BRANCHES; do
@@ -153,16 +144,18 @@ jobs:
           EXTERNAL_ZIP_NAME_Modernity_GTNH_Dark_UI: ${{ env.EXTERNAL_ZIP_NAME_Modernity_GTNH_Dark_UI }}
 
       - name: Download latest two MyCTMLib jars
-        run: |
-          mkdir jars
-          for TAG in "$TAG1" "$TAG2"; do
-            url="https://github.com/GTNotLeisure/MyCTMLib/releases/download/${TAG}/MyCTMLib-${TAG}.jar"
-            curl -L "$url" -o jars/MyCTMLib-${TAG}.jar
-          done
         shell: bash
         env:
-          TAG1: ${{ env.TAG1 }}
-          TAG2: ${{ env.TAG2 }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: GTNotLeisure/MyCTMLib
+        run: |
+          tags=$(gh release list --exclude-drafts --limit 2 --json tagName --jq '.[].tagName')
+          test -n "$tags"
+          mkdir -p jars
+          while IFS= read -r tag; do
+            gh release download "$tag" --dir jars \
+              --pattern "myctmlib-${tag}.jar" --pattern "MyCTMLib-${tag}.jar"
+          done <<< "$tags"
 
       - name: Build release body from BUILD_README.md
         run: |
