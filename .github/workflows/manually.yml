@@ -12,9 +12,9 @@ env:
     pack.png
     README.md
 
-  TARGET_BRANCHES: "main no_mixed_color_gc_plate resonatic_circuit gtnh_color"
+  TARGET_BRANCHES: "release no_mixed_color_gc_plate resonatic_circuit gtnh_color"
 
-  ZIP_NAME_main: "Modernity-GTNH-${{ github.event.release.tag_name }}.zip"
+  ZIP_NAME_release: "Modernity-GTNH-${{ github.event.release.tag_name }}.zip"
   ZIP_NAME_no_mixed_color_gc_plate: "Modernity-GTNH-NoMixinColorGCHeavyMaterial.zip"
   ZIP_NAME_resonatic_circuit: "Modernity-GTNH-GTNLResonaticCircuit.zip"
   ZIP_NAME_gtnh_color: "Modernity-GTNHAddon-GTNHColorComponent.zip"
@@ -56,8 +56,10 @@ jobs:
         run: |
           TAG=${GITHUB_REF##*/}
           for BRANCH in $TARGET_BRANCHES; do
-            echo "Checking out branch: $BRANCH"
-            git checkout "$BRANCH"
+            # The primary pack uses the release tag already checked out above.
+            if [ "$BRANCH" != "release" ]; then
+              git checkout "$BRANCH"
+            fi
 
             VAR_NAME="ZIP_NAME_${BRANCH//-/_}"
             ZIP_NAME=$(eval echo \$$VAR_NAME)
