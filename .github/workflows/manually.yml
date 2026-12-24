@@ -7,14 +7,12 @@ on:
 env:
   INCLUDE_PATHS: |
     assets/
-    MyCTMLib.cfg
     pack.mcmeta
     pack.png
     README.md
 
-  TARGET_BRANCHES: "release no_mixed_color_gc_plate resonatic_circuit gtnh_color"
+  ADDON_BRANCHES: "no_mixed_color_gc_plate resonatic_circuit gtnh_color"
 
-  ZIP_NAME_release: "Modernity-GTNH-${{ github.event.release.tag_name }}.zip"
   ZIP_NAME_no_mixed_color_gc_plate: "Modernity-GTNH-NoMixinColorGCHeavyMaterial.zip"
   ZIP_NAME_resonatic_circuit: "Modernity-GTNH-GTNLResonaticCircuit.zip"
   ZIP_NAME_gtnh_color: "Modernity-GTNHAddon-GTNHColorComponent.zip"
@@ -50,27 +48,52 @@ jobs:
           fetch-tags: true
 
       - name: Get short commit hash
-        run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
+        run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Determine release branch
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          case "$RELEASE_TAG" in
+            *-29x)
+              VERSION_BRANCH="29x"
+              ;;
+            *-28x)
+              VERSION_BRANCH="28x"
+              ;;
+            *)
+              echo "::error::Unsupported release tag: $RELEASE_TAG"
+              echo "::error::Expected tag format: <version>-29x or <version>-28x"
+              exit 1
+              ;;
+          esac
+
+          echo "VERSION_BRANCH=$VERSION_BRANCH" >> "$GITHUB_ENV"
+
+          echo "Release tag: $RELEASE_TAG"
+          echo "Selected branch: $VERSION_BRANCH"
 
       - name: Build all branches
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          TAG=${GITHUB_REF##*/}
-          for BRANCH in $TARGET_BRANCHES; do
-            # The primary pack uses the release tag already checked out above.
-            if [ "$BRANCH" != "release" ]; then
-              git checkout "$BRANCH"
+          for BRANCH in "$VERSION_BRANCH" $ADDON_BRANCHES; do
+            git checkout "$BRANCH"
+
+            if [ "$BRANCH" = "$VERSION_BRANCH" ]; then
+              ZIP_NAME="Modernity-GTNH-${RELEASE_TAG}.zip"
+            else
+              VAR_NAME="ZIP_NAME_${BRANCH//-/_}"
+              ZIP_NAME=$(eval echo \$$VAR_NAME)
             fi
-
-            VAR_NAME="ZIP_NAME_${BRANCH//-/_}"
-            ZIP_NAME=$(eval echo \$$VAR_NAME)
-
-            ZIP_NAME="${ZIP_NAME//\{TAG\}/$TAG}"
-            ZIP_NAME="${ZIP_NAME//\{SHA\}/${GITHUB_SHA::7}}"
 
             echo "Building ZIP for branch $BRANCH: $ZIP_NAME"
 
             rm -rf zip-root
             mkdir zip-root
+
             for path in $INCLUDE_PATHS; do
               [ -e "$path" ] && cp -r --parents "$path" zip-root/
             done
@@ -79,18 +102,21 @@ jobs:
             zip -r "../$ZIP_NAME" ./
             cd ..
           done
-        shell: bash
 
       - name: Download and package external repositories
+        shell: bash
         run: |
           mkdir external-zips
+
           while IFS== read -r NAME URL; do
             [ -z "$NAME" ] && continue
+
             SAFE_NAME="${NAME//-/_}"
             ZIP_VAR="EXTERNAL_ZIP_NAME_${SAFE_NAME}"
             ZIP_NAME=$(eval echo \$$ZIP_VAR)
 
             echo "Cloning $URL as $NAME ..."
+
             git clone --depth=1 "$URL" "$NAME"
 
             ZIP_DIR="external-zips/${NAME}-zip-root"
@@ -104,21 +130,58 @@ jobs:
             zip -r "../../$ZIP_NAME" ./
             cd ../..
           done <<< "$EXTERNAL_REPOS"
-        shell: bash
 
-      - name: Download latest two MyCTMLib jars
+      - name: Download MyCTMLib jars
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: GTNotLeisure/MyCTMLib
         run: |
-          tags=$(gh release list --exclude-drafts --limit 2 --json tagName --jq '.[].tagName')
-          test -n "$tags"
           mkdir -p jars
-          while IFS= read -r tag; do
-            gh release download "$tag" --dir jars \
-              --pattern "myctmlib-${tag}.jar" --pattern "MyCTMLib-${tag}.jar"
-          done <<< "$tags"
+
+          if [ "$VERSION_BRANCH" = "28x" ]; then
+            # 28x: Pin to a specific compatible release.
+            TAG="v1.2.5_28x"
+
+            echo "Downloading pinned MyCTMLib release: $TAG"
+
+            gh release download "$TAG" \
+              --repo "$GH_REPO" \
+              --dir jars \
+              --pattern '*28x*.jar'
+
+          else
+            # 29x: Download the latest release only.
+            TAG=$(gh release list \
+              --repo "$GH_REPO" \
+              --exclude-drafts \
+              --limit 1 \
+              --json tagName \
+              --jq '.[0].tagName')
+
+            if [ -z "$TAG" ]; then
+              echo "::error::No MyCTMLib release found"
+              exit 1
+            fi
+
+            echo "Downloading latest MyCTMLib release: $TAG"
+
+            gh release download "$TAG" \
+              --repo "$GH_REPO" \
+              --dir jars \
+              --pattern "myctmlib-${TAG}.jar" \
+              --pattern "MyCTMLib-${TAG}.jar"
+          fi
+
+          COUNT=$(find jars -maxdepth 1 -type f -name '*.jar' | wc -l)
+
+          if [ "$COUNT" -lt 1 ]; then
+            echo "::error::No MyCTMLib JAR downloaded"
+            exit 1
+          fi
+
+          echo "Downloaded MyCTMLib JARs:"
+          ls -lh jars/
 
       - name: Upload files to release
         uses: softprops/action-gh-release@v2

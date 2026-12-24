@@ -26,7 +26,6 @@ jobs:
       VERSION: ${{ matrix.version }}
       INCLUDE_PATHS: |
         assets/
-        MyCTMLib.cfg
         pack.mcmeta
         pack.png
         README.md
@@ -61,14 +60,15 @@ jobs:
 
       - name: Get build metadata
         run: |
-          echo "BUILD_DATE=$(date -u +'%Y-%m-%d')" >> $GITHUB_ENV
-          echo "FULL_SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
-          echo "SHORT_SHA=$(git rev-parse --short=7 HEAD)" >> $GITHUB_ENV
+          echo "BUILD_DATE=$(date -u +'%Y-%m-%d')" >> "$GITHUB_ENV"
+          echo "FULL_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "SHORT_SHA=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_ENV"
 
       - name: Build all branches
         run: |
           for BRANCH in "$PRIMARY_BRANCH" $TARGET_BRANCHES; do
             git checkout "$BRANCH"
+
             if [ "$BRANCH" = "$PRIMARY_BRANCH" ]; then
               ZIP_NAME="Modernity-${VERSION}-${SHORT_SHA}.zip"
             else
@@ -78,11 +78,13 @@ jobs:
 
             rm -rf zip-root
             mkdir zip-root
+
             for path in $INCLUDE_PATHS; do
               if [ -e "$path" ]; then
                 cp -r --parents "$path" zip-root/
               fi
             done
+
             cd zip-root
             zip -r "../$ZIP_NAME" ./
             cd ..
@@ -122,6 +124,7 @@ jobs:
 
             for path in $INCLUDE_PATHS; do
               [ -z "$path" ] && continue
+
               if [ -e "$NAME/$path" ]; then
                 mkdir -p "$(dirname "$ZIP_DIR/$path")"
                 cp -r "$NAME/$path" "$ZIP_DIR/$path"
@@ -143,23 +146,62 @@ jobs:
           EXTERNAL_ZIP_NAME_Modernity_GTNH_UI: ${{ env.EXTERNAL_ZIP_NAME_Modernity_GTNH_UI }}
           EXTERNAL_ZIP_NAME_Modernity_GTNH_Dark_UI: ${{ env.EXTERNAL_ZIP_NAME_Modernity_GTNH_Dark_UI }}
 
-      - name: Download latest two MyCTMLib jars
+      - name: Download MyCTMLib jars
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: GTNotLeisure/MyCTMLib
         run: |
-          tags=$(gh release list --exclude-drafts --limit 2 --json tagName --jq '.[].tagName')
-          test -n "$tags"
           mkdir -p jars
-          while IFS= read -r tag; do
-            gh release download "$tag" --dir jars \
-              --pattern "myctmlib-${tag}.jar" --pattern "MyCTMLib-${tag}.jar"
-          done <<< "$tags"
+
+          if [ "$VERSION" = "28x" ]; then
+            # 28x: Pin to a specific compatible release.
+            TAG="v1.2.5_28x"
+
+            echo "Downloading pinned MyCTMLib release: $TAG"
+
+            gh release download "$TAG" \
+              --repo "$GH_REPO" \
+              --dir jars \
+              --pattern '*28x*.jar'
+
+          else
+            # 29x: Download the latest release only.
+            TAG=$(gh release list \
+              --repo "$GH_REPO" \
+              --exclude-drafts \
+              --limit 1 \
+              --json tagName \
+              --jq '.[0].tagName')
+
+            if [ -z "$TAG" ]; then
+              echo "::error::No MyCTMLib release found"
+              exit 1
+            fi
+
+            echo "Downloading latest MyCTMLib release: $TAG"
+
+            gh release download "$TAG" \
+              --repo "$GH_REPO" \
+              --dir jars \
+              --pattern "myctmlib-${TAG}.jar" \
+              --pattern "MyCTMLib-${TAG}.jar"
+          fi
+
+          COUNT=$(find jars -maxdepth 1 -type f -name '*.jar' | wc -l)
+
+          if [ "$COUNT" -lt 1 ]; then
+            echo "::error::No MyCTMLib JAR downloaded"
+            exit 1
+          fi
+
+          echo "Downloaded MyCTMLib JARs:"
+          ls -lh jars/
 
       - name: Build release body from BUILD_README.md
         run: |
-          printf "RELEASE_BODY<<EOF\n%s\nEOF\n" "$(git show "$PRIMARY_BRANCH:BUILD_README.md")" >> $GITHUB_ENV
+          printf "RELEASE_BODY<<EOF\n%s\nEOF\n" \
+            "$(git show "$PRIMARY_BRANCH:BUILD_README.md")" >> "$GITHUB_ENV"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
