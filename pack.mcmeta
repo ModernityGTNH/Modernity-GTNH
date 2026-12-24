@@ -6,6 +6,12 @@
   "myctmlib": {
     "enableBeeJsonModels": true,
     "enableBeeGuiJsonModels": true,
+    "enableBeeVariants": {
+      "cosmic_neutronium": true,
+      "infinity": true,
+      "cosmic_neutronium_effects": true,
+      "infinity_effects": true
+    },
     "enableAe2JsonModels": {
       "drive": true,
       "chest": true,
