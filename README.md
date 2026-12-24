@@ -145,6 +145,7 @@ Thanks to the following developers for their contributions to Modernity-GTNH:
 | [Mini Utilities](https://www.curseforge.com/minecraft/mc-mods/miniutilities) | Extra Utilities textures | [MIT](https://opensource.org/licenses/MIT) |
 | [Etherology](https://github.com/feytox/Etherology) | Selected textures | [LGPL 3.0](https://opensource.org/license/lgpl-3-0) and Permission granted |
 | [Farmer's Delight](https://github.com/vectorwing/FarmersDelight) | Selected Textures | [MIT](https://opensource.org/licenses/MIT) |
+| [Crabber's Delight](https://github.com/AlabasterLeking/Crabbers-Delight) | Selected Textures | [MIT](https://opensource.org/licenses/MIT) |
 | [TerraFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft) | Selected Textures | [Custom License](https://www.curseforge.com/minecraft/mc-mods/terrafirmacraft/license) |
 | [Create](https://github.com/Creators-of-Create/Create)  | Selected Textures | All Rights Reserved $^{2}$ |
 | [unused-textures](https://github.com/malcolmriley/unused-textures) (malcolmriley) | Selected textures | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 
@@ -163,6 +164,7 @@ Thanks to the following developers for their contributions to Modernity-GTNH:
 | [Kaleidoscope Tavern](https://github.com/KaleidoscopeMods/KaleidoscopeTavern) | Vinegar, Wine, Vodka, Whiskey, Rum, watermelon juice | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | [Kaleidoscope Fruit Brew](https://github.com/zhaijineet/KaleidoscopeFruitBrew) | Apple Cider, Lemon Wine | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | [Stellaris](https://github.com/st0x0ef/stellaris) | Selected textures | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+
 
 1 The [Twillight Forest](https://github.com/TeamTwilight/twilightforest) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) but the [Twilight Forest: JAPPA Pack (official addon)](https://www.curseforge.com/minecraft/texture-packs/) is seemed like to be licensed under All Rights Reserved. As it was used in the original mod, and still the official addon resourcepack, we are still using the textures from the pack. If there're any copyright problems, please contact us. <br>
 
