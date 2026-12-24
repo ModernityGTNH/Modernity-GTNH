@@ -80,6 +80,7 @@
     "enableSpecialBlockInventoryTextures": true,
     "enableSeparateForestryCircuitBoardTextures": true,
     "enableSeparateForestryElectronTubeTextures": true,
+    "enableSeparateBotanyElectronTubeTextures": true,
     "enableSeparateForestryHoneyDropTextures": true,
     "enableSeparateSpawnEggTextures": true,
     "enableSeparateGTCopperItemTextures": true
