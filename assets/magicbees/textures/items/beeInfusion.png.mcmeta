@@ -1,0 +1,11 @@
+{
+  "myctmlib": {
+    "beeRegion": [0, 0, 16, 16],
+    "beeCenter": [9.5, 9.5],
+    "beeSize": 13,
+    "beeScale": 0.94,
+    "beeOutlineColor": "#FFFFFF",
+    "beeBodyColor": "#C5D13C",
+    "beeInFront": true
+  }
+}
