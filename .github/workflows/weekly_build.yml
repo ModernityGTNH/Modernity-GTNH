@@ -223,6 +223,7 @@ jobs:
                --jq '.sha')
 
           echo "Download latest Textures Patcher release: $TAG"
+          echo "Download latest Textures Patcher release: $COMMIT_ID"
 
           gh release download "$TAG" \
               --repo "$GH_REPO" \
