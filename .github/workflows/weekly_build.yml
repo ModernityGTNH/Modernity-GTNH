@@ -268,7 +268,8 @@ jobs:
               --repo "$GH_REPO" \
               --dir jars \
               --pattern "DarkTextFix-v${TAG}.jar" \
-              --pattern "DarkTextFix-{TAG}.jar"
+              --pattern "DarkTextFix-${TAG}.jar" \
+              --pattern "DarkTextFix-${TAG:1}.jar"
 
           COUNT=$(find jars -maxdepth 1 -type f -name '*.jar' | wc -l)
 
