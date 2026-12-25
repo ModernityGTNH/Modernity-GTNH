@@ -2,7 +2,10 @@
 The main resource pack. Needs to be placed at the very bottom of the resource pack load order.
 
 > # **CTM Textures**
-> ## **CTMLIB IS REQUIRED FOR CONNECTED TEXTURES**
+> # **Modelized Textures**
+> ## **MyCTMLib IS REQUIRED FOR CONNECTED TEXTURES AND MODELIZED TEXTURES**
+> # **Texture Rendering Fix**
+> ## **Textures Patcher IS REQUIRED FOR SPACIAL TEXTURES RENDERING**
 > ### **Download the mod file for your corresponding GTNH version from the file list below**
 
 ## Modernity-GTNH-UI
@@ -10,6 +13,10 @@ GUI resource pack providing AE2-style GUI textures inspired by Minecraft 1.21+.
 
 ## Modernity-GTNH-Dark-UI
 Dark GUI resource pack providing AE2-style dark GUI textures inspired by Minecraft 1.21+.
+
+> # **Better Text Readability** 
+> ## **DarkTextFix IS REQIURED FOR BETTER TEXT READABILITY**
+> ### **Download the mod file for your corresponding GTNH version from the file list below**
 
 ## Modernity-GTNHAddon-GTNHColorComponent
 Change the colors of some components to better match GTNH rather than GTM.

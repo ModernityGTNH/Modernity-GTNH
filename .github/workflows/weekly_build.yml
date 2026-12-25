@@ -198,6 +198,85 @@ jobs:
           echo "Downloaded MyCTMLib JARs:"
           ls -lh jars/
 
+      - name: Download Textures Patcher jars
+        shell: bash
+        env: 
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ModernityGTNH/Textures-Patcher
+        run: |
+          mkdir -p jars
+          
+          TAG=$(gh release list \
+              --repo "$GH_REPO" \
+              --exclude-drafts \
+              --limit 1 \
+              --json tagName \
+              --jq '.[0].tagName')
+
+          if [ -z "$TAG" ]; then
+              echo "::error::No Textures Patcher release found"
+              exit 1
+          fi
+
+          COMMIT_ID=$(gh api \
+              "repos/$GH_REPO/commits/$TAG" \
+               --jq '.sha')
+
+          echo "Download latest Textures Patcher release: $TAG"
+
+          gh release download "$TAG" \
+              --repo "$GH_REPO" \
+              --dir jars \
+              --pattern "Textures_Patcher-${TAG}-release-${COMMIT_ID}.jar" \
+
+          COUNT=$(find jars -maxdepth 1 -type f -name '*.jar' | wc -l)
+
+          if [ "$COUNT" -lt 1 ]; then
+            echo "::error::No Textures Patcher JAR downloaded"
+            exit 1
+          fi
+
+          echo "Downloaded Textures Patcher JARs:"
+          ls -lh jars/
+
+      - name: Download DarkTextFix jars
+        shell: bash
+        env: 
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: AdminXiaoMai/DarkTextFix
+        run: |
+          mkdir -p jars
+          
+          TAG=$(gh release list \
+              --repo "$GH_REPO" \
+              --exclude-drafts \
+              --limit 1 \
+              --json tagName \
+              --jq '.[0].tagName')
+
+          if [ -z "$TAG" ]; then
+              echo "::error::No DarkTextFix release found"
+              exit 1
+          fi
+
+          echo "Download latest DarkTextFix release: $TAG"
+
+          gh release download "$TAG" \
+              --repo "$GH_REPO" \
+              --dir jars \
+              --pattern "DarkTextFix-v${TAG}.jar" \
+              --pattern "DarkTextFix-{TAG}.jar"
+
+          COUNT=$(find jars -maxdepth 1 -type f -name '*.jar' | wc -l)
+
+          if [ "$COUNT" -lt 1 ]; then
+            echo "::error::No DarkTextFix JAR downloaded"
+            exit 1
+          fi
+
+          echo "Downloaded DarkTextFix JARs:"
+          ls -lh jars/
+
       - name: Build release body from BUILD_README.md
         run: |
           printf "RELEASE_BODY<<EOF\n%s\nEOF\n" \
