@@ -164,6 +164,7 @@ Thanks to the following developers for their contributions to Modernity-GTNH:
 | [Kaleidoscope Tavern](https://github.com/KaleidoscopeMods/KaleidoscopeTavern) | Vinegar, Wine, Vodka, Whiskey, Rum, watermelon juice | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | [Kaleidoscope Fruit Brew](https://github.com/zhaijineet/KaleidoscopeFruitBrew) | Apple Cider, Lemon Wine | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | [Stellaris](https://github.com/st0x0ef/stellaris) | Selected textures | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| [ChemLib](https://github.com/SmashingMods/ChemLib) | Selected textures | [LGPL 2.1](https://opensource.org/license/lgpl-2.1) |
 
 
 1 The [Twillight Forest](https://github.com/TeamTwilight/twilightforest) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) but the [Twilight Forest: JAPPA Pack (official addon)](https://www.curseforge.com/minecraft/texture-packs/) is seemed like to be licensed under All Rights Reserved. As it was used in the original mod, and still the official addon resourcepack, we are still using the textures from the pack. If there're any copyright problems, please contact us. <br>
@@ -178,6 +179,7 @@ Thanks to the following developers for their contributions to Modernity-GTNH:
 All the code files and most of the textures (not specifically mentioned) are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) licnese. <br>
 The textures from and made with the original repositories licensed under [GPL 2.0](https://opensource.org/license/gpl-2.0) are licensed under [GPL 2.0](https://opensource.org/license/gpl-2.0) license.<br>
 The textures from and made with the original repositories licensed under [GPL 3.0](https://opensource.org/license/gpl-3.0) are licensed under [GPL 3.0](https://opensource.org/license/gpl-3.0) license.<br>
+The textures from and made with the original repositories licensed under [LGPL 2.1](https://opensource.org/license/lgpl-2.1) are licensed under [LGPL 2.1](https://opensource.org/license/lgpl-2.1) license.<br>
 The textures from and made with the original repositories licensed under [LGPL 3.0](https://opensource.org/license/lgpl-3-0) license are licensed under [LGPL 3.0](https://opensource.org/license/lgpl-3-0) license.<br>
 The textures from and made with the original repositories licensed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) license are licensed under [MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/) license.<br>
 The textures from and made with the original repositories licensed under ARR are licensed under ARR. And the rights of the textures from those repositories are belonged to their owners.
