@@ -222,6 +222,8 @@ jobs:
               "repos/$GH_REPO/commits/$TAG" \
                --jq '.sha')
 
+          COMMIT_ID=${COMMIT_ID:0:7}
+
           echo "Download latest Textures Patcher release: $TAG"
           echo "Download latest Textures Patcher release: $COMMIT_ID"
 
@@ -262,11 +264,15 @@ jobs:
 
           echo "Download latest DarkTextFix release: $TAG"
 
+          TAG_FIX=${TAG#v}
+          TAG_FIX=${TAG_FIX//,/.}
+
           gh release download "$TAG" \
               --repo "$GH_REPO" \
               --dir jars \
               --pattern "DarkTextFix-v${TAG}.jar" \
-              --pattern "DarkTextFix-{TAG}.jar"
+              --pattern "DarkTextFix-${TAG}.jar" \
+              --pattern "DarkTextFix-${TAG_FIX}.jar"
 
           COUNT=$(find jars -maxdepth 1 -type f -name '*.jar' | wc -l)
 
