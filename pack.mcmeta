@@ -78,7 +78,8 @@
       "rocket_tier_3": true,
       "rocket_tier_4": true,
       "nasa_workbench": true
-    }
+    },
+    "enableTorchModelAdjustment": true
   },
   "textures_patcher": {
     "enableTexturesPatcherBlocks": true,
@@ -89,6 +90,9 @@
     "enableSeparateBotanyElectronTubeTextures": true,
     "enableSeparateForestryHoneyDropTextures": true,
     "enableSeparateSpawnEggTextures": true,
-    "enableSeparateGTCopperItemTextures": true
+    "enableSeparateGTCopperItemTextures": true,
+    "enableGUIAdjustmentTextures": {
+      "GT_infinity_spary_can": true
+    }
   }
 }
