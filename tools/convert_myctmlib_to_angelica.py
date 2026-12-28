@@ -5,6 +5,7 @@ import os
 import re
 import stat
 import shutil
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -187,6 +188,8 @@ def classify_entry(entry: MyCtmEntry) -> list[str]:
         reasons.append("missing connection texture")
     if "random" in config:
         reasons.append("uses random texture variants")
+    if config.get("faceConnections"):
+        reasons.append("uses per-face connection sheets")
     return reasons
 
 
@@ -233,25 +236,28 @@ def make_quadrant_sprite(quadrants: tuple[Image.Image, Image.Image, Image.Image,
     return result
 
 
-def build_compact_tiles(base_image: Image.Image, ctm_image: Image.Image) -> list[Image.Image]:
-    base_quads = (
-        split_grid(base_image, 2, 2, 0, 0),
-        split_grid(base_image, 2, 2, 1, 0),
-        split_grid(base_image, 2, 2, 1, 1),
-        split_grid(base_image, 2, 2, 0, 1),
-    )
-    ctm_quads: dict[int, Image.Image] = {}
-    for index in range(1, 17):
-        row = (index - 1) // 4
-        col = (index - 1) % 4
-        ctm_quads[index] = split_grid(ctm_image, 4, 4, col, row)
+def _split_sheet(image: Image.Image, columns: int, rows: int, indices: Iterable[int]) -> list[Image.Image]:
+    size, remainder = divmod(image.width, columns)
+    if not size or remainder or image.height % (size * rows):
+        raise ValueError(f"Invalid {columns}x{rows} CTM sheet dimensions {image.size}")
 
-    default_sprite = make_quadrant_sprite(base_quads)
-    all_sprite = make_quadrant_sprite((ctm_quads[1], ctm_quads[2], ctm_quads[6], ctm_quads[5]))
-    horizontal_sprite = make_quadrant_sprite((ctm_quads[9], ctm_quads[10], ctm_quads[14], ctm_quads[13]))
-    vertical_sprite = make_quadrant_sprite((ctm_quads[3], ctm_quads[4], ctm_quads[8], ctm_quads[7]))
-    mixed_sprite = make_quadrant_sprite((ctm_quads[11], ctm_quads[12], ctm_quads[16], ctm_quads[15]))
-    return [default_sprite, all_sprite, horizontal_sprite, vertical_sprite, mixed_sprite]
+    # Stack the same cell from each animation frame into a single sprite.
+    frames = image.height // (size * rows)
+    tiles = []
+    for index in indices:
+        row, col = divmod(index, columns)
+        x = col * size
+        tile = Image.new(image.mode, (size, size * frames))
+        for frame in range(frames):
+            y = (frame * rows + row) * size
+            tile.paste(image.crop((x, y, x + size, y + size)), (0, frame * size))
+        tiles.append(tile)
+    return tiles
+
+
+def build_compact_tiles(base_image: Image.Image, ctm_image: Image.Image) -> list[Image.Image]:
+    # Angelica expects isolated, fully connected, horizontal, vertical and corner sprites.
+    return [base_image.copy(), *_split_sheet(ctm_image, 2, 2, (0, 2, 1, 3))]
 
 
 CTM_NEIGHBOR_MAP = (
@@ -444,23 +450,37 @@ def remove_generated_source_textures(output_root: Path, repo_root: Path, entry: 
             output_alt_mcmeta.unlink()
 
 
+class _MissingSourceTexture(FileNotFoundError):
+    pass
+
+
+def _animation_metadata(path: Path) -> dict[str, Any] | None:
+    metadata = parse_mcmeta(path) if path.is_file() else None
+    return metadata.get("animation") if metadata else None
+
+
 def convert_entry(repo_root: Path, output_root: Path, entry: MyCtmEntry) -> int:
     connection_name = normalize_resource_name(entry.config["connection"])
     connection_png = resolve_texture_png(repo_root, connection_name, entry.mod_namespace)
     if not connection_png.is_file():
-        raise FileNotFoundError(f"Missing connection texture for {entry.texture_path}: {connection_png}")
+        raise _MissingSourceTexture(f"Missing connection texture `{connection_name}`")
 
     alt_name = entry.config.get("alt")
     alt_png = None
     if isinstance(alt_name, str) and alt_name.strip():
         alt_png = resolve_texture_png(repo_root, normalize_resource_name(alt_name), entry.mod_namespace)
         if not alt_png.is_file():
-            raise FileNotFoundError(f"Missing alt texture for {entry.texture_path}: {alt_png}")
+            raise _MissingSourceTexture(f"Missing alt texture `{alt_name}`")
 
     with Image.open(entry.png_path) as base_image_raw, Image.open(connection_png) as ctm_image_raw:
         base_image = base_image_raw.convert("RGBA")
         ctm_image = ctm_image_raw.convert("RGBA")
-        if alt_png is None:
+        if str(entry.config.get("method", "")).strip().lower() == "full":
+            # The last cell of the 12 by 4 sheet is unused.
+            generated_tiles = _split_sheet(ctm_image, 12, 4, range(47))
+            method = "ctm"
+            tile_range = "0-46"
+        elif alt_png is None:
             generated_tiles = build_compact_tiles(base_image, ctm_image)
             method = "compact"
             tile_range = "0-4"
@@ -471,6 +491,8 @@ def convert_entry(repo_root: Path, output_root: Path, entry: MyCtmEntry) -> int:
             method = "ctm"
             tile_range = "0-46"
 
+    base_animation = _animation_metadata(entry.mcmeta_path) if method == "compact" else None
+    sheet_animation = _animation_metadata(connection_png.with_suffix(".png.mcmeta")) if alt_png is None else None
     ctm_dir = output_root / MCPATCHER_CTM_ROOT / entry.mod_namespace / Path(entry.texture_rel_name)
     generated = 0
     for index, tile in enumerate(generated_tiles):
@@ -478,6 +500,12 @@ def convert_entry(repo_root: Path, output_root: Path, entry: MyCtmEntry) -> int:
         ensure_parent(tile_path)
         tile.save(tile_path)
         generated += 1
+        animation = base_animation if method == "compact" and index == 0 else sheet_animation
+        if animation is not None and tile.height > tile.width:
+            tile_path.with_suffix(".png.mcmeta").write_text(
+                json.dumps({"animation": animation}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+            generated += 1
 
     write_properties(
         ctm_dir / f"{Path(entry.texture_name).name}.properties",
@@ -499,11 +527,7 @@ def write_manual_doc(
     lines = [
         "# Manual CTM Follow-up",
         "",
-        "These entries need manual review or follow-up after compact CTM generation.",
-        "",
-        "## Reasons",
-        "",
-        "- `random`: MyCTMLib can select per-block random variants. This needs a separate non-compact CTM strategy if you want to preserve exact behavior.",
+        "These entries were left unchanged during conversion.",
         "",
         "## Not Converted Automatically",
         "",
@@ -513,14 +537,10 @@ def write_manual_doc(
     else:
         for entry, reasons in manual_entries:
             lines.append(f"- `{entry.texture_path}`")
-            lines.append(f"  Reasons: {', '.join(reasons)}")
-            lines.append(f"  Connection: `{entry.config.get('connection', '')}`")
-            if "alt" in entry.config:
-                lines.append(f"  Alt: `{entry.config['alt']}`")
-            if "random" in entry.config:
-                lines.append(f"  Random: `{entry.config['random']}`")
-            if "equivalents" in entry.config:
-                lines.append(f"  Equivalents: `{entry.config['equivalents']}`")
+            lines.extend(f"  - {reason}" for reason in reasons)
+            for key in ("connection", "alt", "random", "equivalents", "faceConnections"):
+                if key in entry.config:
+                    lines.append(f"  - `{key}` = `{entry.config[key]}`")
             lines.append("")
     (output_root / MANUAL_DOC_PATH.relative_to(Path("output"))).write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
@@ -538,7 +558,11 @@ def run_conversion(repo_root: Path, output_root: Path) -> ConversionResult:
         if reasons:
             manual_entries.append((entry, reasons))
             continue
-        generated_files += convert_entry(repo_root, output_root, entry)
+        try:
+            generated_files += convert_entry(repo_root, output_root, entry)
+        except _MissingSourceTexture as error:
+            manual_entries.append((entry, [str(error)]))
+            continue
         converted_entries += 1
 
     write_manual_doc(output_root, manual_entries)
@@ -558,7 +582,7 @@ def main() -> int:
     output_root = repo_root / DEFAULT_OUTPUT_DIR
     result = run_conversion(repo_root, output_root)
     print(f"Total MyCTMLib entries: {result.total_entries}")
-    print(f"Converted to compact CTM: {result.converted_entries}")
+    print(f"Converted to Angelica CTM: {result.converted_entries}")
     print(f"Manual follow-up entries: {result.manual_entries}")
     print(f"Copied files: {result.copied_files}")
     print(f"Generated files: {result.generated_files}")
