@@ -1,4 +1,20 @@
 {
+  "animation": {
+    "frametime": 20,
+    "interpolate": true,
+    "frames": [
+      0,
+      {
+        "index": 0,
+        "time": 100
+      },
+      1,
+      {
+        "index": 1,
+        "time": 20
+      }
+    ]
+  },
   "myctmlib": {
     "connection": "gregtech:iconsets/MACHINE_CASING_ITEM_PIPE_FLUXED_ELECTRUM_ctm",
     "alt": "gregtech:iconsets/MACHINE_CASING_ITEM_PIPE_FLUXED_ELECTRUM_alt"

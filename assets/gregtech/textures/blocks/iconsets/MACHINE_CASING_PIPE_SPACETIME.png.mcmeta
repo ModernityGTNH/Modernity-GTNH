@@ -1,0 +1,9 @@
+{
+  "animation": {
+    "frametime": 3
+  },
+  "myctmlib": {
+    "connection": "gregtech:iconsets/MACHINE_CASING_PIPE_SPACETIME_ctm",
+    "alt": "gregtech:iconsets/MACHINE_CASING_PIPE_SPACETIME_alt"
+  }
+}
